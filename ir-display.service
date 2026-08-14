@@ -1,0 +1,15 @@
+[Unit]
+Description=IR Camera to GMT020-02 TFT Display
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pi/ir_display.py
+Restart=always
+RestartSec=2
+User=pi
+Group=pi
+SupplementaryGroups=video gpio spi
+
+[Install]
+WantedBy=multi-user.target
